@@ -29,6 +29,6 @@ jobs:
           context: .
           push: true
           # We use the GitHub SHA to create a unique tag for every build
-          tags: ${{ secrets.DOCKER_USERNAME }}/python-app:${{ steps.set_sha.outputs.short_sha }}
+          tags: ${{ secrets.DOCKER_USERNAME }}/python-app-devops:${{ steps.set_sha.outputs.short_sha }}
 
- 
+  
