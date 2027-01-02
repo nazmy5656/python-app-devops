@@ -28,26 +28,24 @@ jobs:
         with:
           context: .
           push: true
-          # We use the GitHub SHA to create a unique tag for every build
           tags: ${{ secrets.DOCKER_USERNAME }}/python-app-devops:${{ steps.set_sha.outputs.short_sha }}
 
-    update-manifest:
+  update-manifest:
     needs: build-and-push
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Infrastructure Repo
         uses: actions/checkout@v3
         with:
-          repository: itt2022074/infra-repo-devops
+          repository: nazmy5656/infra-repo-devops
           token: ${{ secrets.INFRA_REPO_TOKEN }}
-          path: infra-repo
+          path: infra-repo-devops
 
       - name: Update Image Tag in Helm Values
         run: |
           cd infra-repo-devops
-          # Using the short SHA passed from the previous job
-          yq -i ".image.tag = \"${{ needs.build-and-push.outputs.short_sha }}\"" helm-charts/python-app/values.yaml
-          
+          yq -i ".image.tag = \"${{ needs.build-and-push.outputs.short_sha }}\"" helm-charts/python-app-devops/values.yaml
+
       - name: Commit and Push to Infra Repo
         run: |
           cd infra-repo-devops
